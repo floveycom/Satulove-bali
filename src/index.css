@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --color-romantic-bg: #fdf8f5;
+  --color-romantic-accent: #d4a373;
+  --color-romantic-silk: #faedcd;
+}
+
+@layer base {
+  body {
+    @apply bg-romantic-bg text-neutral-900 font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .skew-box {
+    transform: skewX(-12deg);
+  }
+  .vertical-text {
+    writing-mode: vertical-rl;
+  }
+  .animate-shake {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+  }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
